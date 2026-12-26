@@ -165,9 +165,9 @@ before(async () => {
 
 after(async () => {
     if (server) {
-        await new Promise((resolve) => server.close(resolve));
+        server.closeAllConnections();
+        await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
     }
-    setTimeout(() => process.exit(0), 100);
 });
 
 test('1. Unauthorized claim request should return 401', async () => {

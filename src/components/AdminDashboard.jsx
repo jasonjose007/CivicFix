@@ -66,7 +66,10 @@ const AdminDashboard = () => {
                 params.append('department', filters.department);
             }
 
-            const response = await fetch(`${API_BASE}/complaints?${params}`);
+            const token = localStorage.getItem('civicfix_token');
+            const response = await fetch(`${API_BASE}/complaints/admin?${params}`, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
             const data = await response.json();
 
             if (!response.ok) {

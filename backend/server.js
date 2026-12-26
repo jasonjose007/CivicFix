@@ -102,18 +102,20 @@ app.use(notFoundHandler);
 // Global error handler
 app.use(errorHandler);
 
-// Start server (after DB init)
-initDatabase()
-    .then(() => {
-        app.listen(PORT, () => {
-            console.log(`🚀 CivicFix API Server running on port ${PORT}`);
-            console.log(`📊 Health check: http://localhost:${PORT}/api/health`);
-            console.log(`📝 API Base: http://localhost:${PORT}/api`);
+// Run the HTTP listener only when this file is the process entry point.
+if (require.main === module) {
+    initDatabase()
+        .then(() => {
+            app.listen(PORT, () => {
+                console.log(`🚀 CivicFix API Server running on port ${PORT}`);
+                console.log(`📊 Health check: http://localhost:${PORT}/api/health`);
+                console.log(`📝 API Base: http://localhost:${PORT}/api`);
+            });
+        })
+        .catch((err) => {
+            console.error('Failed to initialize database:', err);
+            process.exit(1);
         });
-    })
-    .catch((err) => {
-        console.error('Failed to initialize database:', err);
-        process.exit(1);
-    });
+}
 
 module.exports = app;

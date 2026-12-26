@@ -5,6 +5,7 @@ const {
     createComplaint,
     getComplaintById,
     getAllComplaints,
+    getAdminComplaints,
     getComplaintsByUser,
     getJoinedComplaints,
     getNearbyComplaints,
@@ -55,6 +56,9 @@ router.post('/:id/claim', authenticate, requireVolunteer, claimComplaint);
 
 // Volunteer: POST /complaints/:id/resolve - Resolve complaint
 router.post('/:id/resolve', authenticate, requireVolunteer, resolveComplaint);
+
+// Admin: full records for the admin dashboard (keep before /:id).
+router.get('/admin', authenticate, authorizeAdmin, getAdminComplaints);
 
 // 4. GET /complaints/:id - Fetch complaint details
 router.get('/:id', getComplaintById);

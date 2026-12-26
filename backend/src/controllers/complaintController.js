@@ -8,7 +8,7 @@ const PUBLIC_FIELDS = [
     'id', 'complaint_id', 'issue_type', 'description', 'area', 'city',
     'landmark', 'severity', 'duration', 'status', 'department',
     'supporter_count', 'image_url', 'latitude', 'longitude',
-    'allow_volunteers', 'created_at', 'updated_at', 'reporter_name',
+    'allow_volunteers', 'created_at', 'updated_at',
     'distance_km', 'assigned_department', 'volunteer_id'
 ];
 
@@ -174,7 +174,7 @@ const getComplaintById = async (req, res, next) => {
 };
 
 /**
- * Get all complaints (admin endpoint)
+ * Get all public complaints
  * GET /complaints
  */
 const getAllComplaints = async (req, res, next) => {
@@ -191,6 +191,24 @@ const getAllComplaints = async (req, res, next) => {
             success: true,
             count: complaints.length,
             data: complaints.map(sanitizeComplaint)
+        });
+    } catch (err) {
+        next(err);
+    }
+};
+
+/**
+ * Get full complaint records for authenticated administrators only.
+ * GET /complaints/admin
+ */
+const getAdminComplaints = async (req, res, next) => {
+    try {
+        const { status, department } = req.query;
+        const complaints = await Complaint.findAll({ status, department });
+        res.json({
+            success: true,
+            count: complaints.length,
+            data: complaints
         });
     } catch (err) {
         next(err);
@@ -466,6 +484,7 @@ module.exports = {
     getNearbyComplaints,
     getComplaintById,
     getAllComplaints,
+    getAdminComplaints,
     updateComplaintStatus,
     assignComplaint,
     joinComplaint,
